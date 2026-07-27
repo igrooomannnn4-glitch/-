@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АРХИВ МРАКА — Полный Энциклопедический Свод (21 Объект)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&family=VT323&display=swap');
+
+        :root {
+            --bg-color: #000000;
+            --card-bg: #040101;
+            --text-color: #b0b0b0;
+            --blood-red: #7a0000;
+            --glow-red: #ff0000;
+            --border-color: #240000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Special Elite', monospace;
+            margin: 0;
+            padding: 10px;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #120101 0%, #000000 95%);
+        }
+
+        /* ЭЛТ-монитор сканирующие линии */
+        body::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.55) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.05));
+            z-index: 99999;
+            background-size: 100% 3px, 4px 100%;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 0 15px 0;
+        }
+
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 3.3rem;
+            color: var(--blood-red);
+            text-shadow: 0 0 15px var(--glow-red), 0 0 35px #000;
+            letter-spacing: 3px;
+            margin: 0;
+            animation: flicker 2s infinite alternate;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .control-panel {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-creepy {
+            background: #0a0000;
+            color: #ff3333;
+            border: 2px solid var(--blood-red);
+            padding: 10px 16px;
+            font-family: 'Special Elite', monospace; засечки;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(122, 0, 0, 0.5);
+            transition: all 0.3s;
+            margin: 4px;
+            border-radius: 3px;
+        }
+
+        .btn-creepy:hover {
+            background: var(--blood-red);
+            color: #fff;
+            box-shadow: 0 0 25px var(--glow-red);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .creep-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            padding: 20px;
+            box-shadow: 0 0 22px rgba(122, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .creep-card::before {
+            content: "УРОВЕНЬ: КРИТИЧЕСКИЙ";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: var(--blood-red);
+            color: #fff;
+            font-size: 0.55rem;
+            padding: 2px 6px;
+            letter-spacing: 2px;
+            font-family: 'VT323', monospace;
+        }
+
+        .creep-card.safe::before {
+            content: "УРОВЕНЬ: БЕЗОПАСНАЯ АНОМАЛИЯ";
+            background: #004422;
+        }
+
+        h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 1.8rem;
+            color: #e63946;
+            margin-top: 5px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .info-grid {
+                grid-template-columns: 200px 1fr;
+            }
+            h1 { font-size: 4rem; }
+        }
+
+        .monster-art {
+            width: 100%;
+            height: 190px;
+            background: #020000;
+            border: 2px solid #2a0000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.95);
+        }
+
+        .monster-art svg {
+            width: 80px;
+            height: 80px;
+            fill: #700000;
+            filter: drop-shadow(0 0 8px #ff0000);
+            animation: monsterBreath 2.5s infinite alternate ease-in-out;
+        }
+
+        .creep-card.safe .monster-art svg {
+            fill: #007733;
+            filter: drop-shadow(0 0 8px #00ff66);
+        }
+
+        .art-label {
+            position: absolute;
+            bottom: 5px;
+            font-family: 'VT323', monospace;
+            font-size: 0.95rem;
+            color: #3a0000;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .creep-card.safe .art-label {
+            color: #003311;
+        }
+
+        .details p {
+            margin: 7px 0;
+            line-height: 1.55;
+            font-size: 0.86rem;
+        }
+
+        .label {
+            color: #ff3333;
+            font-weight: bold;
+        }
+
+        .habitat-box {
+            background: rgba(20, 0, 0, 0.35);
+            border-left: 3px solid #8b0000;
+            padding: 7px 10px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .survival-box {
+            background: rgba(30, 20, 0, 0.35);
+            border-left: 3px solid #cc9900;
+            padding: 8px 10px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .survival-label {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .summon-box {
+            background: rgba(40, 0, 0, 0.4);
+            border-left: 3px solid var(--blood-red);
+            padding: 8px 10px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .survive-box {
+            background: rgba(0, 30, 10, 0.4);
+            border-left: 3px solid #00aa44;
+            padding: 8px 10px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .survive-label {
+            color: #00ff66;
+            font-weight: bold;
+        }
+
+        #jumpscare-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.97);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 15px var(--glow-red), 0 0 30px #000;
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes monsterBreath {
+            0% { transform: scale(0.93); opacity: 0.6; }
+            100% { transform: scale(1.06); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>АРХИВ МРАКА</h1>
+        <p class="subtitle">Полный энциклопедический свод — 21 аномалия и инструкция выживания</p>
+    </header>
+
+    <div class="control-panel">
+        <button class="btn-creepy" onclick="triggerAmbience()">⚠️ Сканирование периметра</button>
+        <button class="btn-creepy" onclick="toggleBloodMode()">🩸 Тотальный красный режим</button>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. Безглазый Джек -->
+        <div class="creep-card">
+            <h2>1. Безглазый Джек</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M6.5,9C7.33,9 8,9.67 8,10.5C8,11.33 7.33,12 6.5,12C5.67,12 5,11.33 5,10.5C5,9.67 5.67,9 6.5,9M17.5,9C18.33,9 19,9.67 19,10.5C19,11.33 18.33,12 17.5,12C16.67,12 16,11.33 16,10.5C16,9.67 16.67,9 17.5,9M12,14C9.33,14 7.11,15.39 6.25,17.5C7.9,19.4 10.3,20.5 12,20.5C13.7,20.5 16.1,19.4 17.75,17.5C16.89,15.39 14.67,14 12,14Z"/></svg><div class="art-label">ОБЪЕКТ #01</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Существо неизвестного происхождения в истерзанной синей маске. Его глазницы зияют черной пустотой, из которой непрерывно сочится едкая черная смола, разъедающая обои и мебель. Легенды говорят, что он был обычным студентом, пока не заключил сделку с культом, после чего его органы были заменены черной субстанцией. Он пробирается в дома в поисках свежих человеческих органов, оставляя за собой запах гнили и заброшенного морга.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Спальни жилых домов с открытыми форточками в период глухой ночи и новолуния.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Не издавайте ни звука, заберитесь глубоко под плотное ватное одеяло и задержите дыхание ровно на 3 минуты, пока тяжелые шаги не удалятся от кровати.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Поставить в полночь тарелку с куском сырого мяса перед зеркалом и трижды прошептать: «Джек, загляни в темноту».</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Резко включить яркий свет и трижды произнести: «Мой орган при мне, уходи в тень навсегда».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Слендермен -->
+        <div class="creep-card">
+            <h2>2. Слендермен</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A2.5,2.5 0 0,1 14.5,4.5A2.5,2.5 0 0,1 12,7A2.5,2.5 0 0,1 9.5,4.5A2.5,2.5 0 0,1 12,2M10,9H14V14H21V16H14V22H10V16H3V14H10V9Z"/></svg><div class="art-label">ОБЪЕКТ #02</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Невероятно высокий худой гуманоид в старомодном черном костюме. Его лицо полностью лишено черт, а руки способны удлиняться на несколько метров. Приближение Слендермена вызывает мощные электромагнитные помехи, статические шумы в радиоприемниках, сильную головную боль и кровотечение из носа у жертвы.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Густые старые леса, туманные чащи и заброшенные промышленные зоны на окраинах городов.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Ни в коем случае не смотрите ему прямо в центр головы, отступите спиной назад, закройте глаза руками и бегите в противоположную от помех сторону.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Оставить в чаще леса детский рисунок безликой фигуры со словами: «Приди, хранитель тишины».</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Сожгите этот рисунок в металлической чаше со словами: «Я разрываю контракт тишины навсегда».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Бабушка Гренни -->
+        <div class="creep-card">
+            <h2>3. Бабушка Гренни</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,20H15V22H9V20Z"/></svg><div class="art-label">ОБЪЕКТ #03</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Обезумевшая седая старуха, страдающая провалами в памяти и жестокой манией преследования. Она вооружена тяжелой ржавой бейсбольной битой. Ее дом заперт на массивные навесные замки, а полы усыпаны скрипучими досками и металлическими капканами. Она обладает сверхъестественным слухом — услышит даже падение иголки на ковер.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Заброшенные двухэтажные деревянные особняки с заколоченными окнами и темными подвалами.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Немедленно спрячьтесь внутри узкого деревянного шкафа или под кроватью, затаите дыхание и ждите ровно 5 минут, пока ее тяжелые шаги не утихнут в коридоре.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Специально уронить тяжелый железный предмет на деревянный пол в пустом доме и громко зашуметь.</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Бросить стеклянную вазу в противоположный угол комнаты, отвлечь ее внимание и произнести: «Ключ утерян, уходи в свою комнату».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Мистер Бабадук -->
+        <div class="creep-card">
+            <h2>4. Мистер Бабадук</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M11,2H13V5H15V7H9V5H11V2M5,8H19V10H18C17.45,10 17,10.45 17,11V13C17,13.55 17.45,14 18,14V22H6V14C6.55,14 7,13.55 7,13V11C7,10.45 6.55,10 6,10H5V8M9,15V20H11V15H9M13,15V20H15V15H13Z"/></svg><div class="art-label">ОБЪЕКТ #04</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Мрачное существо в черном пальто, остром цилиндре и с длинными металлическими пальцами-лезвиями. Оно питается человеческим горем, страхами и депрессией. Бабадук материализуется из страниц зловещей детской книги в твердом переплете, которая сама собой появляется на книжной полке.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Темные сырые подвалы, чердаки и укромные углы детских комнат.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Включите все осветительные приборы в квартире, соберитесь с духом и громко закричите на него, прогоняя свой страх — он боится уверенности.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Трижды громко и отчетливо произнести его имя в полной темноте после прочтения запретной рукописи.</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Заприте книгу в железный ящик в подвале и скажите: «Здесь твой дом, тебе больше не выйти наверх».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Рейк -->
+        <div class="creep-card">
+            <h2>5. Рейк (The Rake)</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg><div class="art-label">ОБЪЕКТ #05</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Худое, бесшерстное, бледное гуманоидное существо с длинными острыми когтями и огромными светящимися глазами. Оно передвигается на четырех конечностях с невероятной скоростью. Рейк подкрадывается к спящим людям и сидит на краю кровати, шепча неразборчивые слова жутким, нечеловеческим голосом.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Загородные дома, дачи и палаточные лагеря в лесной зоне у водоемов.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Не делайте резких движений, плавно натяните одеяло до самого носа, закройте глаза и ждите до наступления рассвета — солнечный свет заставляет его уйти.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Записать пугающие лесные шорохи на диктофон и включить запись на максимальной громкости ночью в пустой комнате.</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Разбить диктофон о пол и произнести: «Я тебя не звал, уходи в ноль».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Джефф Убийца -->
+        <div class="creep-card">
+            <h2>6. Джефф Убийца</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M10,10C10.55,10 11,10.45 11,11C11,11.55 10.55,12 10,12C9.45,12 9,11.55 9,11C9,10.45 9.45,10 10,10M14,10C14.55,10 15,10.45 15,11C15,11.55 14.55,12 14,12C13.45,12 13,11.55 13,11C13,10.45 13.45,10 14,10M12,14C9.33,14 7.34,15.56 6.5,16C7.5,18.5 9.5,20 12,20C14.5,20 16.5,18.5 17.5,16C16.66,15.56 14.67,14 12,14Z"/></svg><div class="art-label">ОБЪЕКТ #06</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Психически нестабильный убийца с выжженной белой кожей, вырезанной до ушей улыбкой и навсегда зашитыми веками, из-за чего он никогда не моргает. Он носит белый опаленный толстовки и пробирается через открытые окна в комнаты людей, выжидая момент в темном углу.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Подоконники и карнизы окон многоэтажек в ночное время суток.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Резко вскочите с кровати, включите яркий верхний свет и громко закричите — он панически боится яркого освещения и внимания.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Подойти к темному окну в комнате в 3 часа ночи и прошептать в стекло: «Ложись спать».</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Задернуть плотные шторы, запереть створки на замок и сказать: «Мой дом под защитой».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Кукла Сарли -->
+        <div class="creep-card">
+            <h2>7. Кукла Сарли</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A3,3 0 0,1 15,5V7H9V5A3,3 0 0,1 12,2M19,9V11H17V19A2,2 0 0,1 15,21H9A2,2 0 0,1 7,19V11H5V9H19Z"/></svg><div class="art-label">ОБЪЕКТ #07</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Старинная коллекционная фарфоровая кукла с треснувшим лицом и стеклянными глазами, которые следят за вами по комнате. По ночам она издает тихий скрип суставов и самостоятельно перемещается с полки на полку, оставляя холодные следы детских пальцев на пыльной мебели.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Полки антикварных шкафов, кладовые и заброшенные детские комнаты.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Накройте куклу плотной плотной тканью или заприте в деревянном ящике, не оставляя щелей для обзора.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Поставить куклу лицом к стене в пустой комнате и выключить свет на 10 минут.</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Обмотать куклу красной лентой и произнести: «Игра окончена, возвращайся в коробку».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Смеющийся Джек -->
+        <div class="creep-card">
+            <h2>8. Смеющийся Джек</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,4C16.97,4 21,8.03 21,13C21,14.55 20.62,16 19.95,17.27L17.5,14.82C17.82,14.12 18,13.34 18,12.5C18,9.46 15.54,7 12.5,7C11.66,7 10.88,7.18 10.18,7.5L7.73,5.05C9,4.38 10.45,4 12,4Z"/></svg><div class="art-label">ОБЪЕКТ #08</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Демонический клоун монохромной расцветки, выпрыгивающий из старой подарочной коробки из-под конфет. Когда-то он был цветным и добрым другом одинокого ребенка, но со временем превратился в злобного монстра, который превращает детей в живые игрушки под зловещий мелодичный смех органчика.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Пыльные чердаки, кладовки со старыми игрушками и шкатулки.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Спрячьтесь в шкаф под одежду, закройте уши руками, чтобы не слышать его смех, и ждите до утра.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Поставить пустую жестяную коробку из-под сладостей на стол и постучать по ней три раза костяшками пальцев.</div>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Выбросить коробку на улицу в мусорный бак со словами: «Конфеты кончились, цирк уехал».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Клокворк -->
+        <div class="creep-card">
+            <h2>9. Клокворк</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg><div class="art-label">ОБЪЕКТ #09</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Девушка с вырезанными механическими часами вместо правого глаза. Она преследует тех людей, которые бездумно тратят свою жизнь, просиживая ночи напролет в пустых занятиях. Ее присутствие сопровождается отчетливым тиканьем часового механизма внутри стен.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Возле старых настенных маятниковых часов в полночь.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Немедленно встаньте с постели, займитесь полезным делом или книгой — она не трогает тех, кто ценит свое время.</div>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Завести старый будильник или механические часы на 3:00 ночи и смотреть на стрелки, не моргая.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Остановить маятник часов рукой и громко сказать: «Мое время принадлежит только мне».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Питер Лунатик -->
+        <div class="creep-card">
+            <h2>10. Питер Лунатик</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,6V12H17V10H13V6H11Z"/></svg><div class="art-label">ОБЪЕКТ #10</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Долговязое бледное существо с неестественно длинными суставчатыми пальцами. Оно бесшумно карабкается по внешним стенам высотных домов и заглядывает в окна спален верхних этажей, выжидая, пока хозяин квартиры повернется к нему спиной.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Наружные подоконники окон квартир выше второго этажа.</div>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Немедленно опустите жалюзи или задерните плотные шторы, включите настольную лампу и отойдите от стекла.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Нарисовать небольшой крестик мылом на стекле оконной рамы в полнолуние.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Стереть мыльный крест влажной тряпкой со словами: «Здесь нет места для посторонних».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Тень под кроватью -->
+        <div class="creep-card">
+            <h2>11. Тень под кроватью</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M19,7H5V5H19M19,11H5V9H19M19,15H5V13H19M19,19H5V17H19Z"/></svg><div class="art-label">ОБЪЕКТ #11</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Плотная, осязаемая ледяная субстанция, обитающая в абсолютной темноте под спальными местами. Она поджидает момент, когда кто-то свесит ногу с кровати, чтобы мертвой хваткой схватить за щиколотку и попытаться утянуть вниз.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Пространство под вашей кроватью в ночное время.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Резким движением заберите обе ноги под одеяло, включите прикроватный ночник и ни в коем случае не опускайте конечности на пол.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Свесить ногу с кровати в полной темноте и три раза тихо постучать пальцами по полу.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Включить свет и произнести уверенным голосом: «Эта территория занята живыми людьми».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Шёпот из Розетки -->
+        <div class="creep-card">
+            <h2>12. Шёпот из Розетки</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M7,2H17L13,10H19L5,22L9,12H3L7,2Z"/></svg><div class="art-label">ОБЪЕКТ #12</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Аномальный паразит, поселившийся в электрической проводке здания. По ночам пластиковые розетки начинают сильно нагреваться, а из отверстий доносится отчетливый пугающий шепот голосами незнакомых людей, зовущих вас по имени.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Электрические розетки и распределительные коробки в стенах.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Отойдите от стены на безопасное расстояние, заткните уши ватой и не отвечайте на шепот из розетки.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Прижать ухо вплотную к стене возле розетки в 3:00 ночи и прошептать: «Сеть, дай мне голос мертвых».</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Отключить автоматический рубильник в электрическом щитке в коридоре и бросить щепотку соли на розетку.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Отражение на лестнице -->
+        <div class="creep-card">
+            <h2>13. Отражение на лестнице</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,9C10.34,9 9,10.34 9,12C9,13.66 10.34,15 12,15C13.66,15 15,13.66 15,12C15,10.34 13.66,9 12,9M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg><div class="art-label">ОБЪЕКТ #13</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Зловещий силуэт, который поджидает в темных подъездах многоквартирных домов. Когда вы поднимаетесь по ступеням, оно неизменно шагает ровно на одну ступеньку выше вас, копируя каждый шаг, но никогда не показывая своего лица.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Темные лестничные пролеты между этажами после полуночи.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Не оборачивайтесь назад ни при каких обстоятельствах, ускорьте шаг и как можно быстрее доберитесь до своей квартиры.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Подниматься по темной лестнице в одиночестве и на десятой ступеньке громко спросить: «Кто идет за мной?».</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Закрыть глаза, прижаться спиной к стене и спуститься вниз со словами: «Я не вижу тебя, оставь меня».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. Эксперимент 84-ロシア -->
+        <div class="creep-card">
+            <h2>14. Эксперимент 84-ロシア</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,6H13V11H18V13H13V18H11V13H6V11H11V6Z"/></svg><div class="art-label">ОБЪЕКТ #14</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Жертва секретного советского эксперимента по депривации сна. Субъект полностью утратил способность спать, его кожа покрылась синяками от истощения, а глаза приобрели стеклянный блеск. Он блуждает по заброшенным бункерам в поисках тех, кто нарушает режим сна.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Заброшенные подземные лаборатории и бункеры гражданской обороны.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Немедленно выключите все экраны телефонов, лягте в постель и закройте глаза, имитируя крепкий сон.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Не спать трое суток подряд, выключить свет и вперить взгляд в пустой угол комнаты.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Лечь в кровать, укрыться с головой и произнести: «Эксперимент закрыт, наступила ночь».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. Человек с радио -->
+        <div class="creep-card">
+            <h2>15. Человек с радио</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M4,6H20V8H4V6M4,10H12V12H4V10M4,14H10V16H4V14M14,10H20V18H14V10Z"/></svg><div class="art-label">ОБЪЕКТ #15</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Невидимая сущность, вещающая на секретной частоте старых радиоприемников. Голос в эфире передает зашифрованные цифровые коды, предсказывающие несчастные случаи и гибель тех, кто слушает приемник до конца сообщения.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Частота радиоволн 66.6 FM в старых аналоговых приемниках.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Немедленно выключите радиоприемник кнопкой питания и отойдите от него в другую комнату.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Настроить шкалу старого радио на глухие статические помехи ровно в полночь.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Выдернуть провод питания из розетки и сказать: «Эфир окончен, связь прервана».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16. Зеркальный двойник -->
+        <div class="creep-card">
+            <h2>16. Зеркальный двойник</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19Z"/></svg><div class="art-label">ОБЪЕКТ #16</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Сущность, обитающая по ту сторону зеркал. В редкие моменты она совершает ошибку: ваше отражение в зеркале моргает или улыбается на долю секунды позже вас самих, пытаясь вырваться в реальный мир через гладкую поверхность.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Настенные и ванные зеркала в полумраке.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Закройте зеркало плотным полотенцем или отвернитесь, не глядя в него в течение следующих двух часов.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Смотреть в зеркало при свете одной восковой свечи в течение пяти минут без перерыва.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Задуть свечу, бросить щепотку соли на стекло и выйти из ванной: «Ты всего лишь холодное стекло».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17. Йети (Снежный человек) — НОВЫЙ 21-Й МОНСТР -->
+        <div class="creep-card">
+            <h2>17. Йети (Снежный человек)</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,7V11H8V13H11V17H13V13H16V11H13V7H11Z"/></svg><div class="art-label">ОБЪЕКТ #17</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Огромный двуногий криптид ростом более двух с половиной метров, покрытый густой серо-бурой шерстью. Обладает невероятной физической силой и выданными навыками маскировки в заснеженных горах. Его появление сопровождается резким падением температуры воздуха и тяжелым низким гулом.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Высокогорные заснеженные перевалы, ледяные пещеры и глухие тайги.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Не бегите — это вызовет у него инстинкт преследования. Медленно опуститесь на колени, не делайте резких движений и положите на снег съестное в качестве откупа.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Оставить кусок сырого мяса возле заснеженной скалы в горах и трижды ударить палкой по стволу сосны.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Зажечь сигнальный файер и громко крикнуть: «Лес свободен, уходи в горы».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18. Пассажир пустого лифта -->
+        <div class="creep-card">
+            <h2>18. Пассажир пустого лифта</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M11,5H13V7H11V5M11,9H13V19H11V9Z"/></svg><div class="art-label">ОБЪЕКТ #18</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Невидимая аномальная сущность, которая подсаживается в лифт на промежуточных этажах. Кабинка внезапно начинает резко крениться, падает давление воздуха, а на панели управления сами собой загораются кнопки несуществующих этажей.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Старые грузовые и пассажирские лифты многоэтажек после полуночи.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Нажмите кнопку «Стоп» на панели, встаньте в угол кабины спиной к стене и дождитесь открытия дверей на первом этаже.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Нажать все кнопки этажей подряд в одиночной поездке на лифте в ночное время.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Нажать кнопку открытия дверей и произнести: «Выхожу на следующем этаже».</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 19. НЛО «Черный треугольник» -->
+        <div class="creep-card">
+            <h2>19. НЛО «Черный треугольник»</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L18.5,18H5.5L12,6Z"/></svg><div class="art-label">ОБЪЕКТ #19</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Огромный беззвучный летательный аппарат треугольной формы с тремя яркими пульсирующими оранжевыми огнями по углам. Он зависает на сверхнизкой высоте над жилыми кварталами, парализуя работу мобильной связи и электроники в радиусе километра.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Ночное небо над спальными районами городов во время грозы.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Не выходите на открытые балконы, выключите свет в квартире и не направляйте на объект камеры или фонари.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Подавать мощным светодиодным фонарем три коротких и три длинных сигнала в ночное небо.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Выключить фонарь, задернуть шторы и не смотреть в окна в течение двух часов.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20. Пес-Призрак Рекс (Безобидно) -->
+        <div class="creep-card safe">
+            <h2>20. Пес-Призрак Рекс (Безобидная аномалия)</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,4C15.87,4 19,7.13 19,11C19,11.5 18.9,12 18.7,12.45L15.5,15.65C15.1,16.05 14.5,16.2 13.9,16.05L12,15.5L10.1,16.05C9.5,16.2 8.9,16.05 8.5,15.65L5.3,12.45C5.1,12 5,11.5 5,11C5,7.13 8.13,4 12,4Z"/></svg><div class="art-label">АНОМАЛИЯ #20</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Абсолютно добрый полупрозрачный пес породы немецкая овчарка. Он материализуется в коридорах по вечерам исключительно для того, чтобы дружелюбно вилять хвостом и просить, чтобы ему почесали за ушком.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Домашние коридоры возле кухни в вечернее время.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Никакой опасности нет! Просто протяните руку и погладьте его по холке — он принесет уют в дом.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Оставить на полу печеньку и тихо свистнуть в темный коридор.</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Он сам исчезнет с довольным тихим лаем через минуту после угощения.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 21. Неоновый Кот (Безобидно) -->
+        <div class="creep-card safe">
+            <h2>21. Неоновый Кот (Безобидная аномалия)</h2>
+            <div class="info-grid">
+                <div class="monster-art"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,4C15.87,4 19,7.13 19,11C19,11.5 18.9,12 18.7,12.45L15.5,15.65C15.1,16.05 14.5,16.2 13.9,16.05L12,15.5L10.1,16.05C9.5,16.2 8.9,16.05 8.5,15.65L5.3,12.45C5.1,12 5,11.5 5,11C5,7.13 8.13,4 12,4Z"/></svg><div class="art-label">АНОМАЛИЯ #21</div></div>
+                <div class="details">
+                    <p><span class="label">Подробная история:</span> Маленький ласковый котенок, состоящий из мягкого неонового света различных цветов. Он помогает находить потерянные в темноте вещи и разгоняет ночные кошмары своим присутствием.</p>
+                    <div class="habitat-box"><span class="label">Место проживания/появления:</span> Пространство под письменными столами и диванами.</p>
+                    <div class="survival-box"><span class="survival-label">Как выжить при встрече:</span> Никакой угрозы! Наслаждайтесь мягким светом и позвольте ему устроиться у вас на коленях.</p>
+                    <div class="summon-box"><span class="label">Как призвать:</span> Громко пощелкать пальцами и позвать: «Кис-кис».</p>
+                    <div class="survive-box"><span class="survive-label">Как отозвать:</span> Поблагодарите его за помощь, и он растворится в воздухе мягким свечением.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Скример-панель -->
+    <div id="jumpscare-overlay" onclick="closeJumpscare()">
+        <h2 style="color:red; font-family:'Creepster'; font-size: 2.5rem; margin-bottom: 20px;">ПЕРИМЕТР НАРУШЕН</h2>
+        <svg style="width: 120px; height: 120px; fill: red; animation: monsterBreath 0.3s infinite alternate;" viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M6.5,9C7.33,9 8,9.67 8,10.5C8,11.33 7.33,12 6.5,12C5.67,12 5,11.33 5,10.5C5,9.67 5.67,9 6.5,9M17.5,9C18.33,9 19,9.67 19,10.5C19,11.33 18.33,12 17.5,12C16.67,12 16,11.33 16,10.5C16,9.67 16.67,9 17.5,9M12,14C9.33,14 7.11,15.39 6.25,17.5C7.9,19.4 10.3,20.5 12,20.5C13.7,20.5 16.1,19.4 17.75,17.5C16.89,15.39 14.67,14 12,14Z"/></svg>
+        <p style="color: #fff; margin-top: 25px; font-size: 1.1rem;">Все 21 объект архива успешно загружены в систему.<br><span style="font-size: 0.85rem; color: #888;">(Нажми в любое место экрана, чтобы сбросить тревогу)</span></p>
+    </div>
+
+    <script>
+        function triggerAmbience() {
+            document.getElementById('jumpscare-overlay').style.display = 'flex';
+        }
+        function closeJumpscare() {
+            document.getElementById('jumpscare-overlay').style.display = 'none';
+        }
+        function toggleBloodMode() {
+            document.body.style.setProperty('--bg-color', '#1a0000');
+            document.body.style.setProperty('--card-bg', '#290000');
+            alert("⚠️ Тотальный красный режим активирован на устройстве.");
+        }
+    </script>
+</body>
+</html>
